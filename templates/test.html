@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% block content %}
+<div class="timer" id="timer"></div>
+<form method="post" id="testform"><input type="hidden" name="_csrf" value="{{ csrf_token }}">
+{% for q in questions %}
+  <div class="card"><p><b>Q{{ loop.index }}.</b> {{ q.text }}</p>
+  {% for letter, opt in [('A', q.a), ('B', q.b), ('C', q.c), ('D', q.d)] %}
+    <label class="opt"><input type="radio" name="q{{ q.id }}" value="{{ letter }}"> {{ letter }}) {{ opt }}</label>
+  {% endfor %}</div>
+{% endfor %}
+<button>Submit</button></form>
+<script>
+  // The countdown only DISPLAYS time. The server decides if you were on time.
+  let left = {{ remaining }};
+  const el = document.getElementById("timer");
+  function tick() {
+    const m = String(Math.floor(left / 60)).padStart(2, "0"), s = String(left % 60).padStart(2, "0");
+    el.textContent = "⏱ " + m + ":" + s;
+    if (left <= 0) { document.getElementById("testform").submit(); return; }
+    left--; setTimeout(tick, 1000);
+  }
+  tick();
+</script>
+{% endblock %}

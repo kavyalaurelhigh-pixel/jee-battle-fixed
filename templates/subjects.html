@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}
+<h2>Choose a subject</h2>
+{% set icons = {'Physics':'⚛️','Chemistry':'🧪','Maths':'📐'} %}
+{% for s, m in subjects.items() %}
+  <a class="card row link" href="{{ url_for('new_subject', subject=s) }}">
+    <span class="big2">{{ icons[s] }} {{ s }}</span><span class="muted">10 questions · {{ m }} min</span></a>
+{% endfor %}
+{% endblock %}

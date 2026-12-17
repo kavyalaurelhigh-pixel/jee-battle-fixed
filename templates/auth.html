@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block content %}
+<div class="card narrow"><h2>{{ title }}</h2>
+<form method="post"><input type="hidden" name="_csrf" value="{{ csrf_token }}">
+  <input name="username" maxlength="32" autocomplete="username" placeholder="Username (not your real name)" required>
+  <input name="password" type="password" maxlength="128" autocomplete="{{ 'new-password' if title == 'Register' else 'current-password' }}" placeholder="Password" required>
+  <button>{{ title }}</button>
+</form>
+{% if title == 'Login' %}<p class="muted">New here? <a href="{{ url_for('register') }}">Create account</a></p>
+{% else %}<p class="muted">Have an account? <a href="{{ url_for('login') }}">Login</a></p>{% endif %}</div>
+{% endblock %}

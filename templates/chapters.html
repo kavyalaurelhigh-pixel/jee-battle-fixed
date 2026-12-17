@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}
+<h2>{{ subject }} · choose a chapter</h2>
+<p class="muted">{{ NUM_Q }} questions · {{ minutes }} minutes</p>
+{% for ch in chapters %}
+  <form method="post" class="card row"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><span>{{ ch.name }}</span>
+    <input type="hidden" name="chapter_id" value="{{ ch.id }}"><button class="small">Challenge</button></form>
+{% else %}<p class="muted">No chapters available in this subject right now.</p>{% endfor %}
+<a href="{{ url_for('new_battle') }}">← Back to subjects</a>
+{% endblock %}

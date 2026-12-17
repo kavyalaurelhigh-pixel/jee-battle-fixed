@@ -1,0 +1,31 @@
+chapter,question,a,b,c,d,correct,level,solution
+Laws of Motion,A force of 20 N acts on a 4 kg body at rest. Its acceleration is,2 m/s^2,5 m/s^2,10 m/s^2,80 m/s^2,B,easy,a = F/m = 20/4 = 5 m/s^2.
+Laws of Motion,Newton's first law of motion gives the concept of,Inertia,Energy,Momentum,Work,A,easy,A body stays at rest or in uniform motion unless a net force acts on it. This property is called inertia.
+Laws of Motion,The change in momentum of a body is called,Power,Work,Force,Impulse,D,easy,Impulse = force x time = change in momentum.
+Laws of Motion,A 60 kg person stands in a lift accelerating upward at 2 m/s^2 (g = 10 m/s^2). The normal force on the person is,480 N,600 N,720 N,840 N,C,medium,"N - mg = ma, so N = m(g + a) = 60 x 12 = 720 N."
+Laws of Motion,A 60 kg person stands in a lift accelerating downward at 2 m/s^2 (g = 10 m/s^2). The apparent weight is,480 N,600 N,720 N,0 N,A,medium,"mg - N = ma, so N = m(g - a) = 60 x 8 = 480 N."
+Laws of Motion,A 5 kg block slides on a rough horizontal surface with coefficient of friction 0.2 (g = 10 m/s^2). The friction force is,2 N,5 N,10 N,50 N,C,easy,f = mu x N = 0.2 x (5 x 10) = 10 N.
+Laws of Motion,Masses 2 kg and 3 kg hang from a light string over a frictionless pulley (g = 10 m/s^2). The acceleration of the system is,1 m/s^2,2 m/s^2,4 m/s^2,5 m/s^2,B,medium,a = (m2 - m1) g / (m1 + m2) = (1 x 10)/5 = 2 m/s^2.
+Laws of Motion,"For the masses 2 kg and 3 kg on a light string over a frictionless pulley (g = 10 m/s^2), the tension in the string is",20 N,30 N,24 N,50 N,C,medium,"For the 2 kg mass: T - 20 = 2 x 2, so T = 24 N."
+Laws of Motion,A 0.02 kg bullet moving at 100 m/s stops in 0.01 s after hitting a wall. The average force on it is,20 N,200 N,2000 N,2 N,B,medium,F = change in momentum / time = (0.02 x 100)/0.01 = 200 N.
+Laws of Motion,A block slides down a smooth incline of angle 30 degrees (g = 10 m/s^2). Its acceleration is,8.66 m/s^2,10 m/s^2,2.5 m/s^2,5 m/s^2,D,medium,a = g sin(theta) = 10 x sin 30 = 5 m/s^2.
+Work Energy and Power,Work done by a 10 N force moving a body 5 m in the direction of the force is,50 J,15 J,2 J,500 J,A,easy,W = F x d = 10 x 5 = 50 J.
+Work Energy and Power,Kinetic energy of a 2 kg body moving at 3 m/s is,6 J,9 J,18 J,3 J,B,easy,KE = (1/2) m v^2 = (1/2)(2)(9) = 9 J.
+Work Energy and Power,Work done against gravity in lifting a 5 kg body through 2 m (g = 10 m/s^2) is,10 J,50 J,100 J,200 J,C,easy,W = m g h = 5 x 10 x 2 = 100 J.
+Work Energy and Power,A machine does 3000 J of work in 30 s. Its power is,1000 W,10 W,90000 W,100 W,D,easy,Power = work / time = 3000/30 = 100 W.
+Work Energy and Power,A 1 kg body is dropped from 20 m (g = 10 m/s^2). Its kinetic energy just before hitting the ground is,200 J,20 J,100 J,400 J,A,easy,"Energy is conserved, so KE = m g h = 1 x 10 x 20 = 200 J."
+Work Energy and Power,The work done by a force on a body moving perpendicular to the force is,Maximum,Negative,Infinite,Zero,D,easy,W = F d cos(90 degrees) = 0.
+Work Energy and Power,"If the speed of a body is doubled, its kinetic energy becomes",two times,the same,four times,eight times,C,easy,"KE is proportional to v^2, so doubling v gives 4 times the KE."
+Work Energy and Power,A spring of constant 200 N/m is compressed by 0.1 m. The energy stored is,0.1 J,1 J,2 J,10 J,B,medium,PE = (1/2) k x^2 = (1/2)(200)(0.01) = 1 J.
+Work Energy and Power,A motor lifts a 100 kg load at a constant speed of 0.5 m/s (g = 10 m/s^2). The power needed is,500 W,50 W,1000 W,5000 W,A,medium,"At constant speed, F = m g = 1000 N. Power = F v = 1000 x 0.5 = 500 W."
+Work Energy and Power,A 2 kg body starts from rest and 100 J of net work is done on it. Its final speed is,20 m/s,5 m/s,10 m/s,50 m/s,C,medium,"Work-energy theorem: (1/2)(2)v^2 = 100, so v^2 = 100 and v = 10 m/s."
+Probability,The probability of getting a head when a fair coin is tossed is,1/2,1/4,1,0,A,easy,"There are 2 equally likely outcomes and 1 is a head, so the probability is 1/2."
+Probability,A die is rolled once. The probability of getting a number greater than 4 is,1/6,1/3,1/2,2/3,B,easy,"Favourable numbers are 5 and 6, so 2/6 = 1/3."
+Probability,Two coins are tossed. The probability of getting at least one head is,1/4,1/2,3/4,1,C,easy,P = 1 - P(no head) = 1 - 1/4 = 3/4.
+Probability,Two dice are rolled. The probability that the sum is 7 is,1/6,1/12,1/9,5/36,A,medium,"Sum 7 occurs in 6 ways: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1). So 6/36 = 1/6."
+Probability,A card is drawn from a well-shuffled pack of 52. The probability that it is an ace is,1/52,1/26,4/13,1/13,D,easy,"There are 4 aces, so 4/52 = 1/13."
+Probability,A bag has 3 red and 2 blue balls. One ball is drawn. The probability that it is red is,2/5,3/5,1/5,1/2,B,easy,"3 red balls out of 5, so 3/5."
+Probability,A bag has 3 red and 2 blue balls. Two balls are drawn without replacement. The probability that both are red is,9/25,1/2,3/10,3/5,C,medium,P = (3/5) x (2/4) = 6/20 = 3/10.
+Probability,A and B are independent events with P(A) = 0.4 and P(B) = 0.5. P(A and B) is,0.9,0.2,0.1,0.45,B,easy,For independent events P(A and B) = 0.4 x 0.5 = 0.2.
+Probability,A and B are independent with P(A) = 0.3 and P(B) = 0.4. P(A or B) is,0.7,0.12,0.42,0.58,D,medium,P(A or B) = P(A) + P(B) - P(A)P(B) = 0.3 + 0.4 - 0.12 = 0.58.
+Probability,The probability that a leap year has 53 Sundays is,2/7,1/7,3/7,1/2,A,medium,"366 days = 52 weeks + 2 extra days. There are 7 equally likely pairs of extra days, and 2 of them contain a Sunday. So 2/7."

@@ -1,0 +1,25 @@
+*{box-sizing:border-box}body{font-family:'Poppins',system-ui,sans-serif;margin:0;background:#f1f4fb;color:#1e2540}
+nav{display:flex;gap:16px;align-items:center;background:linear-gradient(135deg,#1b2a6b,#6a3df0 65%,#ff7a59);color:#fff;padding:14px 20px}
+nav a{color:#fff;text-decoration:none;font-weight:600}.grow{flex:1}
+main{max-width:680px;margin:20px auto;padding:0 16px 40px}
+.card{background:#fff;border-radius:14px;padding:14px 18px;margin:10px 0;box-shadow:0 4px 14px #1b2a6b14}
+.narrow{max-width:380px;margin:40px auto}.center{text-align:center}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.link{text-decoration:none;color:inherit}.link:hover{transform:translateY(-2px)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.stats b{display:block;font-size:1.4rem}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;text-align:center;align-items:center;margin:8px 0}
+input:not([type=radio]){display:block;width:100%;padding:10px;margin:8px 0;border:1px solid #cfd4ea;border-radius:10px;font:inherit}
+button{background:linear-gradient(135deg,#6a3df0,#ff7a59);color:#fff;border:0;border-radius:10px;padding:11px 16px;font:inherit;font-weight:600;cursor:pointer;width:100%;margin:6px 0}
+button.small{width:auto}button.alt{background:#1b2a6b}
+.badge{font-size:.75rem;padding:3px 10px;border-radius:12px;color:#fff;background:#9aa0b8}
+.badge.won{background:#1fa760}.badge.lost{background:#e04848}.badge.inprogress{background:#6a3df0}.badge.draw{background:#c98a00}
+.msg{background:#e9e4ff;border-left:4px solid #6a3df0;padding:10px 14px;border-radius:8px}
+.muted{color:#7a809c;font-size:.9rem}.big{font-size:1.8rem;font-weight:700}.big2{font-size:1.3rem}.ok{color:#1fa760}.no{color:#e04848}
+#lnk{background:#f1f4fb;border:2px dashed #6a3df0;border-radius:10px;padding:10px;font-family:monospace;word-break:break-all;text-align:center}
+.me{outline:2px solid #6a3df0}.opt{display:block;padding:6px 0;cursor:pointer}
+.timer{position:sticky;top:0;background:#1b2a6b;color:#fff;text-align:center;font-weight:700;font-size:1.3rem;padding:8px;border-radius:0 0 12px 12px;z-index:5}
+
+/* Logout uses a POST form to protect the session from cross-site requests. */
+nav .nav-logout { margin: 0; display: inline; }
+nav .nav-logout button { background: none; border: 0; color: inherit; font: inherit; padding: 0; margin: 0; width: auto; cursor: pointer; }
+input[type="hidden"] { display: none; }

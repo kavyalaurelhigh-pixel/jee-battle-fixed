@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block content %}
+<h2>🏆 Top players</h2>
+{% for u in users %}
+  <div class="card row {{ 'me' if u.id == session.user_id }}"><span><b>#{{ loop.index }}</b> @{{ u.username }}<br>
+  <span class="muted">{{ u.wins }}W {{ u.losses }}L {{ u.draws }}D · best streak {{ u.best_streak }}</span></span><b class="big2">{{ u.rating }}</b></div>
+{% else %}<p class="muted">No battles finished yet. Be the first!</p>{% endfor %}
+{% endblock %}

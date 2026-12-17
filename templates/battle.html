@@ -1,0 +1,50 @@
+{% extends "base.html" %}{% block content %}
+<div class="card center"><h2 style="margin:0">{{ b.chapter }}</h2>
+<p class="muted">@{{ b.cname }} vs {% if b.oname %}@{{ b.oname }}{% else %}…waiting for a friend{% endif %} · {{ NUM_Q }} questions · {{ TEST_MINUTES }} min</p></div>
+
+{% if b.status == 'expired' %}
+  <div class="card center"><p class="big no">Expired</p><p class="muted">Not both sides were finished within {{ EXPIRE_HOURS }} hours. No rating change.</p></div>
+
+{% elif b.status == 'done' %}
+  <div class="card center">
+    {% if b.winner_id is none %}<p class="big">Draw</p>
+    {% elif b.winner_id == session.user_id %}<p class="big ok">You won! 🎉</p>
+    {% else %}<p class="big no">You lost 😅</p>{% endif %}
+    <div class="vs"><div><b>@{{ b.cname }}</b></div><span></span><div><b>@{{ b.oname }}</b></div></div>
+    {% set a = mine if role == 'challenger' else theirs %}{% set o = theirs if role == 'challenger' else mine %}
+    <div class="vs"><div class="big">{{ a.score }}/{{ NUM_Q }}<br><span class="muted">{{ a.seconds|mmss }}</span></div><b>VS</b>
+    <div class="big">{{ o.score }}/{{ NUM_Q }}<br><span class="muted">{{ o.seconds|mmss }}</span></div></div>
+    {% if a.score == o.score and a.seconds != o.seconds %}<p class="muted">Same score, so time decided it.</p>{% endif %}
+    {% if role != 'visitor' %}<p>Rating change: <b class="{{ 'ok' if my_delta >= 0 else 'no' }}">{{ '%+d' % my_delta }}</b></p>{% endif %}
+  </div>
+  <h3>Answers and solutions</h3>
+  {% for q in review %}<div class="card"><b>Q{{ loop.index }}.</b> {{ q.text }}<br>
+  <span class="ok">Answer: {{ q.correct }}) {{ q[q.correct|lower] }}</span>
+  {% if q.solution %}<br><span class="muted">💡 {{ q.solution }}</span>{% endif %}</div>{% endfor %}
+  <a href="{{ url_for('new_battle') }}"><button>⚔️ New battle</button></a>
+
+{% else %}
+  {% if role == 'challenger' and not b.opponent_id %}
+    <div class="card"><p>Send this link to a friend. They have {{ EXPIRE_HOURS }} hours to accept and play.</p>
+    <div class="link" id="lnk">{{ link }}</div>
+    <button class="alt" onclick="copyLink(this)">Copy link</button></div>
+  {% endif %}
+  {% if role == 'visitor' and not b.opponent_id %}
+    <div class="card center"><p>@{{ b.cname }} challenged you!</p>
+    <form method="post" action="{{ url_for('accept', code=b.code) }}"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><button>Accept challenge</button></form></div>
+  {% elif role == 'visitor' %}
+    <div class="card center"><p class="muted">This battle already has two players.</p></div>
+  {% elif my_done %}
+    <div class="card center"><p class="big ok">Your side is done ✅</p>
+    <p class="muted">{% if their_done %}Calculating…{% else %}The result and solutions appear when {{ ('@' ~ b.oname) if role == 'challenger' and b.oname else 'your friend' }} finishes.{% endif %}</p></div>
+  {% else %}
+    <div class="card center">
+    <form method="post" action="{{ url_for('play', code=b.code) }}"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><button>{{ '▶ Continue' if mine else '▶ Play my side' }}</button></form>
+    <p class="muted">The timer starts when you press play. Your opponent’s result stays hidden until they finish.</p></div>
+  {% endif %}
+{% endif %}
+<script>
+function copyLink(btn){var t=document.getElementById("lnk").textContent;
+  try{navigator.clipboard.writeText(t).then(function(){btn.textContent="Copied!"}).catch(function(){btn.textContent="Select and copy the link above"})}catch(e){btn.textContent="Select and copy the link above"}}
+</script>
+{% endblock %}

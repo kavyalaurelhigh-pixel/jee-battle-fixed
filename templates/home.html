@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><div class="stats">
+  <div><b>{{ user.rating }}</b><span class="muted">Rating</span></div>
+  <div><b>{{ user.wins }}-{{ user.losses }}-{{ user.draws }}</b><span class="muted">W-L-D</span></div>
+  <div><b>{{ user.streak }} 🔥</b><span class="muted">Win streak</span></div></div>
+  <p class="muted center">You are <b>@{{ user.username }}</b></p></div>
+<div class="card"><h3 style="margin-top:0">How a battle works</h3>
+<p class="muted">1. Pick a subject and a chapter, and get a challenge link.<br>2. Send it to a friend. You both solve the <b>same 10 questions</b> (30 min for Physics &amp; Chemistry, 45 min for Maths), not necessarily at the same time.<br>3. Higher score wins. Same score? The <b>faster time</b> wins.<br>4. The winner gains rating points. Wins build a streak.</p>
+<a href="{{ url_for('new_battle') }}"><button>⚔️ Challenge a friend</button></a></div>
+<h3>Your battles</h3>
+{% for b in battles %}
+  <a class="card row link" href="{{ url_for('battle', code=b.code) }}"><span>{{ b.chapter }}<br><span class="muted">vs {{ b.other }}</span></span>
+  <span class="badge {{ b.label|lower|replace(' ', '') }}">{{ b.label }}</span></a>
+{% else %}<p class="muted">No battles yet. Challenge a friend!</p>{% endfor %}
+{% endblock %}
